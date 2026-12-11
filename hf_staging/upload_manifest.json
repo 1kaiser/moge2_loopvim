@@ -1,0 +1,88 @@
+{
+  "target_repo": "1kaiser/loopvim-moge3-thermal-webgpu",
+  "status": "uploaded_and_verified",
+  "live_app": "https://1kaiser.github.io/moge2_loopvim/",
+  "github_repo": "https://github.com/1kaiser/moge2_loopvim",
+  "loopvim_export_total_mb": 173.33,
+  "passed_all_gates": true,
+  "passed_webgpu_5_shards": true,
+  "loopvim_files": [
+    "litert/loopvim_378x504/loopvim_host_params.json",
+    "litert/loopvim_378x504/loopvim_encoder_378x504_int8.tflite",
+    "litert/loopvim_378x504/loopvim_step_4x378x504_int8.tflite",
+    "litert/loopvim_378x504/loopvim_step_16x378x504_int8.tflite",
+    "litert/loopvim_378x504/loopvim_ray_head_378x504_fp16.tflite",
+    "litert/loopvim_378x504/loopvim_depth_head_378x504_fp16.tflite"
+  ],
+  "reused_moge_repo": "1kaiser/solv3r-moge-depthpro2-webgpu",
+  "moge_files": [
+    "litert/moge3_480x640/moge3_stage1_480x640_s0_vit_a_int8.tflite",
+    "litert/moge3_480x640/moge3_stage1_480x640_s1_vit_b_int8.tflite",
+    "litert/moge3_480x640/moge3_stage1_480x640_s2_vit_c_int8.tflite",
+    "litert/moge3_480x640/moge3_stage1_480x640_s3_heads_int8.tflite",
+    "litert/moge3_480x640/moge3_stage2_distilled_480x640_fp16.tflite",
+    "litert/moge2_480x640/moge2_vits_480x640_int8.tflite"
+  ],
+  "files_with_sha256": {
+    "litert/loopvim_378x504/loopvim_host_params.json": {
+      "bytes": 103058,
+      "mb": 0.1,
+      "sha256": "74fdee2475617004a533ee49837f9b22649385f69a080befd2d526599ce0c118"
+    },
+    "litert/loopvim_378x504/loopvim_encoder_378x504_int8.tflite": {
+      "bytes": 89881656,
+      "mb": 89.88,
+      "sha256": "9b0fa76ee47d5b56c7d28adb71df144d783f5080ed0395f353fe3d4d6634802d"
+    },
+    "litert/loopvim_378x504/loopvim_step_4x378x504_int8.tflite": {
+      "bytes": 17516968,
+      "mb": 17.52,
+      "sha256": "857459a8a5121218f6b5ad6a1e4f4579487f0ae48196bfdcf70a6f3271be6001"
+    },
+    "litert/loopvim_378x504/loopvim_step_16x378x504_int8.tflite": {
+      "bytes": 32456104,
+      "mb": 32.46,
+      "sha256": "16b599491f616ad9d8fd3f1caebdd81e387a1e1f6265cdde06e6e0d856836035"
+    },
+    "litert/loopvim_378x504/loopvim_ray_head_378x504_fp16.tflite": {
+      "bytes": 9480312,
+      "mb": 9.48,
+      "sha256": "a86d33f9f32b2741fff92cfe7d075313c08de2100d2051cd734fa232111988c2"
+    },
+    "litert/loopvim_378x504/loopvim_depth_head_378x504_fp16.tflite": {
+      "bytes": 23992972,
+      "mb": 23.99,
+      "sha256": "ac9ef204b0913c0dc5836944d95174cac825a103ee18a9b5b8e56403d079007a"
+    },
+    "litert/moge3_480x640/moge3_stage1_480x640_s0_vit_a_int8.tflite": {
+      "bytes": 108506072,
+      "mb": 108.51,
+      "sha256": "0067401dad577e8172728073ba4ee20a94bf7f0de345b5485b905b21fb14f03a"
+    },
+    "litert/moge3_480x640/moge3_stage1_480x640_s1_vit_b_int8.tflite": {
+      "bytes": 102962936,
+      "mb": 102.96,
+      "sha256": "e8e7ea61d9178fb214db6e2ea133cd39cdf9dee48ee76e6b6fc52fd466de326c"
+    },
+    "litert/moge3_480x640/moge3_stage1_480x640_s2_vit_c_int8.tflite": {
+      "bytes": 106171984,
+      "mb": 106.17,
+      "sha256": "ccc1e8a1cdfd5dee2b5351bc000eda24c644695adb3ffd6701ade62458d9b168"
+    },
+    "litert/moge3_480x640/moge3_stage1_480x640_s3_heads_int8.tflite": {
+      "bytes": 94319768,
+      "mb": 94.32,
+      "sha256": "35e9a9784922675198b74e8f5b8aa65f6e4e59ebb536ae0bb0638acd8e16389a"
+    },
+    "litert/moge3_480x640/moge3_stage2_distilled_480x640_fp16.tflite": {
+      "bytes": 20224292,
+      "mb": 20.22,
+      "sha256": "d4d25e6d4f110b95088469b35baf7600df488e3a167ebb9e2ad2d9dec14443ed"
+    },
+    "litert/moge2_480x640/moge2_vits_480x640_int8.tflite": {
+      "bytes": 40703160,
+      "mb": 40.7,
+      "sha256": "87b295e07b9bbcbffb65fb2eb51dcfcde1d31da49f4852ee2d178eb4a0d6dc52"
+    }
+  }
+}

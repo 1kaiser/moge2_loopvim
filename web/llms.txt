@@ -1,0 +1,29 @@
+# moge2_loopvim — LoopViM + MoGe-3/MoGe-2 + HT-203U Thermal WebGPU Directory
+
+> Client-side multi-view metric 3D reconstruction and HT-203U radiometric thermal fusion running on browser WebGPU (`@litertjs/core@2.6.0`), with synchronized RGB Left | Thermal-Only (0% Grey) Right split rendering and unlit `.glb` / radiometric `.ply` export.
+
+- Live Interactive App: https://1kaiser.github.io/moge2_loopvim/
+- GitHub Repository: https://github.com/1kaiser/moge2_loopvim
+- Agent Skill (`agentskills.io`): https://1kaiser.github.io/moge2_loopvim/SKILL.md
+- Canonical Skill Path: https://1kaiser.github.io/moge2_loopvim/skills/loopvim-moge3-webgpu/SKILL.md
+- Programmatic JS API: `window.LOOPVIM_AGENT_API` (`v1.0.0` — `getSkillMarkdown()`, `getState()`, `setModelSource()`, `loadPreset()`, `runPipeline()`, `setSplitRatio()`, `setBackground()`, `exportGlb()`, `exportPly()`, `getLastReport()`)
+- URL Automation Flags: `?modelSource=hf|local&hfRepo=owner/repo&preset=session2_4view|session2_16view|today_20261210_4view|today_20261210_16view&views=4|16&steps=8|16|24&depth=moge3|moge2&autorun=0|1`
+
+## Direct Hugging Face LiteRT Model Endpoints
+
+- LoopViM Multi-View (`1kaiser/loopvim-moge3-thermal-webgpu`, `173.33 MB`):
+  - https://huggingface.co/1kaiser/loopvim-moge3-thermal-webgpu/resolve/main/litert/loopvim_378x504/loopvim_host_params.json
+  - https://huggingface.co/1kaiser/loopvim-moge3-thermal-webgpu/resolve/main/litert/loopvim_378x504/loopvim_encoder_378x504_int8.tflite
+  - https://huggingface.co/1kaiser/loopvim-moge3-thermal-webgpu/resolve/main/litert/loopvim_378x504/loopvim_step_4x378x504_int8.tflite
+  - https://huggingface.co/1kaiser/loopvim-moge3-thermal-webgpu/resolve/main/litert/loopvim_378x504/loopvim_step_16x378x504_int8.tflite
+  - https://huggingface.co/1kaiser/loopvim-moge3-thermal-webgpu/resolve/main/litert/loopvim_378x504/loopvim_ray_head_378x504_fp16.tflite
+  - https://huggingface.co/1kaiser/loopvim-moge3-thermal-webgpu/resolve/main/litert/loopvim_378x504/loopvim_depth_head_378x504_fp16.tflite
+- Metric Depth Backbones (`1kaiser/solv3r-moge-depthpro2-webgpu`):
+  - https://huggingface.co/1kaiser/solv3r-moge-depthpro2-webgpu/resolve/main/litert/moge3_480x640/moge3_stage1_480x640_s0_vit_a_int8.tflite
+  - https://huggingface.co/1kaiser/solv3r-moge-depthpro2-webgpu/resolve/main/litert/moge3_480x640/moge3_stage1_480x640_s1_vit_b_int8.tflite
+  - https://huggingface.co/1kaiser/solv3r-moge-depthpro2-webgpu/resolve/main/litert/moge3_480x640/moge3_stage1_480x640_s2_vit_c_int8.tflite
+  - https://huggingface.co/1kaiser/solv3r-moge-depthpro2-webgpu/resolve/main/litert/moge3_480x640/moge3_stage1_480x640_s3_heads_int8.tflite
+  - https://huggingface.co/1kaiser/solv3r-moge-depthpro2-webgpu/resolve/main/litert/moge3_480x640/moge3_stage2_distilled_480x640_fp16.tflite
+  - https://huggingface.co/1kaiser/solv3r-moge-depthpro2-webgpu/resolve/main/litert/moge2_480x640/moge2_vits_480x640_int8.tflite
+- Sample Presets:
+  - https://1kaiser.github.io/moge2_loopvim/sample_frames/sample_manifest.json

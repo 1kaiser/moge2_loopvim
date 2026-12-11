@@ -1,0 +1,236 @@
+{
+  "presets": {
+    "session2_4view": {
+      "label": "Session 2 \u2014 4-View Fast (LoopViM R=16)",
+      "numViews": 4,
+      "recommendedR": 16,
+      "rotatePortraitCcw": true,
+      "frames": [
+        {
+          "id": "1796718566210",
+          "rgb": "sample_frames/session2/moge_rgb_1796718566210.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718566210.raw"
+        },
+        {
+          "id": "1796718575889",
+          "rgb": "sample_frames/session2/moge_rgb_1796718575889.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718575889.raw"
+        },
+        {
+          "id": "1796718583097",
+          "rgb": "sample_frames/session2/moge_rgb_1796718583097.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718583097.raw"
+        },
+        {
+          "id": "1796718588589",
+          "rgb": "sample_frames/session2/moge_rgb_1796718588589.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718588589.raw"
+        }
+      ]
+    },
+    "session2_16view": {
+      "label": "Session 2 \u2014 16-View 221\u00b0 Panorama (LoopViM R=24)",
+      "numViews": 16,
+      "recommendedR": 24,
+      "rotatePortraitCcw": true,
+      "frames": [
+        {
+          "id": "1796718566210",
+          "rgb": "sample_frames/session2/moge_rgb_1796718566210.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718566210.raw"
+        },
+        {
+          "id": "1796718570263",
+          "rgb": "sample_frames/session2/moge_rgb_1796718570263.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718570263.raw"
+        },
+        {
+          "id": "1796718575889",
+          "rgb": "sample_frames/session2/moge_rgb_1796718575889.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718575889.raw"
+        },
+        {
+          "id": "1796718578161",
+          "rgb": "sample_frames/session2/moge_rgb_1796718578161.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718578161.raw"
+        },
+        {
+          "id": "1796718583097",
+          "rgb": "sample_frames/session2/moge_rgb_1796718583097.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718583097.raw"
+        },
+        {
+          "id": "1796718588589",
+          "rgb": "sample_frames/session2/moge_rgb_1796718588589.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718588589.raw"
+        },
+        {
+          "id": "1796718594320",
+          "rgb": "sample_frames/session2/moge_rgb_1796718594320.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718594320.raw"
+        },
+        {
+          "id": "1796718597916",
+          "rgb": "sample_frames/session2/moge_rgb_1796718597916.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718597916.raw"
+        },
+        {
+          "id": "1796718607455",
+          "rgb": "sample_frames/session2/moge_rgb_1796718607455.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718607455.raw"
+        },
+        {
+          "id": "1796718615518",
+          "rgb": "sample_frames/session2/moge_rgb_1796718615518.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718615518.raw"
+        },
+        {
+          "id": "1796718622189",
+          "rgb": "sample_frames/session2/moge_rgb_1796718622189.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718622189.raw"
+        },
+        {
+          "id": "1796718624801",
+          "rgb": "sample_frames/session2/moge_rgb_1796718624801.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718624801.raw"
+        },
+        {
+          "id": "1796718627921",
+          "rgb": "sample_frames/session2/moge_rgb_1796718627921.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718627921.raw"
+        },
+        {
+          "id": "1796718631186",
+          "rgb": "sample_frames/session2/moge_rgb_1796718631186.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718631186.raw"
+        },
+        {
+          "id": "1796718632236",
+          "rgb": "sample_frames/session2/moge_rgb_1796718632236.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718632236.raw"
+        },
+        {
+          "id": "1796718635118",
+          "rgb": "sample_frames/session2/moge_rgb_1796718635118.png",
+          "raw": "sample_frames/session2/moge_thermal_1796718635118.raw"
+        }
+      ]
+    },
+    "today_20261210_4view": {
+      "label": "Today (Dec 10) \u2014 4-View Fast Preview",
+      "numViews": 4,
+      "recommendedR": 16,
+      "rotatePortraitCcw": true,
+      "frames": [
+        {
+          "id": "1796895500518",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895500518.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895500518.raw"
+        },
+        {
+          "id": "1796895590883",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895590883.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895590883.raw"
+        },
+        {
+          "id": "1796895632186",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895632186.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895632186.raw"
+        },
+        {
+          "id": "1796895683055",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895683055.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895683055.raw"
+        }
+      ]
+    },
+    "today_20261210_16view": {
+      "label": "Today (Dec 10) \u2014 16-View Thermal Preview",
+      "numViews": 16,
+      "recommendedR": 24,
+      "rotatePortraitCcw": true,
+      "frames": [
+        {
+          "id": "1796895500518",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895500518.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895500518.raw"
+        },
+        {
+          "id": "1796895512858",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895512858.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895512858.raw"
+        },
+        {
+          "id": "1796895526872",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895526872.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895526872.raw"
+        },
+        {
+          "id": "1796895539792",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895539792.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895539792.raw"
+        },
+        {
+          "id": "1796895580091",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895580091.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895580091.raw"
+        },
+        {
+          "id": "1796895590883",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895590883.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895590883.raw"
+        },
+        {
+          "id": "1796895595809",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895595809.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895595809.raw"
+        },
+        {
+          "id": "1796895605361",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895605361.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895605361.raw"
+        },
+        {
+          "id": "1796895619650",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895619650.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895619650.raw"
+        },
+        {
+          "id": "1796895625579",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895625579.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895625579.raw"
+        },
+        {
+          "id": "1796895632186",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895632186.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895632186.raw"
+        },
+        {
+          "id": "1796895643539",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895643539.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895643539.raw"
+        },
+        {
+          "id": "1796895651124",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895651124.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895651124.raw"
+        },
+        {
+          "id": "1796895666246",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895666246.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895666246.raw"
+        },
+        {
+          "id": "1796895676027",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895676027.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895676027.raw"
+        },
+        {
+          "id": "1796895683055",
+          "rgb": "sample_frames/today_20261210/moge_rgb_1796895683055.png",
+          "raw": "sample_frames/today_20261210/moge_thermal_1796895683055.raw"
+        }
+      ]
+    }
+  }
+}

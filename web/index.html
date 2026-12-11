@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <link rel="alternate" type="text/markdown" href="./skills/loopvim-moge3-webgpu/SKILL.md" title="Agent Skill (agentskills.io)" />
+  <title>LoopViM + MoGe-3/2 + HT-203U Thermal 3D — WebGPU Single-Page Inference</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: grid;
+      grid-template-rows: 50px 1fr;
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 16px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      min-height: 50px;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .title { font-weight: 700; font-size: 14px; letter-spacing: 0.01em; }
+    .badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .badge.ok { color: var(--ok); border-color: #14532d; }
+    .badge.warn { color: var(--warn); border-color: #78350f; }
+    .badge.err { color: var(--err); border-color: #7f1d1d; }
+    .main {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      min-height: 0;
+    }
+    aside {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+    }
+    .card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+    .card h3 {
+      margin: 0 0 6px 0;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    button, label.file-btn {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
+    button.active { background: #6d28d9; border-color: #a78bfa; color: #ffffff; }
+    button.thermal-on { background: #b45309; border-color: #f59e0b; color: #ffffff; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    a.btn-link {
+      display: inline-block;
+      background: #1e293b;
+      color: var(--accent);
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    select, input.text-in, input[type="number"] {
+      min-width: 0;
+      max-width: 100%;
+      background: #020617;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    label.chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .row-compact {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .row-compact:last-child { margin-bottom: 0; }
+    #downloadProgress {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .frames-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      max-height: 155px;
+      overflow-y: auto;
+    }
+    .frame-tile {
+      position: relative;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      background: #020617;
+    }
+    .frame-tile img {
+      display: block;
+      width: 100%;
+      height: 46px;
+      object-fit: cover;
+    }
+    .frame-cap {
+      position: absolute;
+      bottom: 2px;
+      left: 2px;
+      font-size: 8.5px;
+      font-family: ui-monospace, monospace;
+      background: rgba(2, 6, 23, 0.84);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .frame-raw-tag {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      font-size: 8px;
+      font-weight: 700;
+      font-family: ui-monospace, monospace;
+      background: rgba(217, 119, 6, 0.92);
+      color: #fff;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+    table.metrics {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      font-family: ui-monospace, monospace;
+    }
+    table.metrics td {
+      padding: 3px 4px;
+      border-bottom: 1px solid #1e293b;
+    }
+    table.metrics td:last-child {
+      text-align: right;
+      color: var(--accent);
+    }
+    #logBox {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      padding: 6px;
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      line-height: 1.38;
+      height: 108px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      color: #cbd5e1;
+    }
+    .viewport-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    #sceneCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hud-top {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .hud-group {
+      pointer-events: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(6px);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 5px 8px;
+    }
+    .split-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #0284c7;
+      box-shadow: 0 0 8px rgba(2, 132, 199, 0.65);
+      pointer-events: none;
+      transform: translateX(-1px);
+    }
+    .split-pill {
+      position: absolute;
+      bottom: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: ui-monospace, monospace;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #f8fafc;
+      border: 1px solid #475569;
+      pointer-events: none;
+    }
+    #pillLeft { left: 14px; }
+    #pillRight { right: 80px; }
+    .colorbar-hud {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 7px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-family: ui-monospace, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      pointer-events: none;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    }
+    .colorbar-bar {
+      width: 16px;
+      height: 170px;
+      border-radius: 4px;
+      border: 1px solid #475569;
+      background: linear-gradient(
+        to top,
+        rgb(0, 0, 10) 0%,
+        rgb(20, 0, 90) 15%,
+        rgb(90, 0, 120) 30%,
+        rgb(180, 0, 100) 45%,
+        rgb(230, 60, 20) 60%,
+        rgb(250, 150, 0) 75%,
+        rgb(250, 220, 100) 90%,
+        rgb(255, 236, 130) 100%
+      );
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      width: min(720px, 100%);
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-header h2 { margin: 0; font-size: 15px; }
+    .modal-dialog h4 {
+      margin: 12px 0 6px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .modal-dialog ul { margin: 4px 0 8px 18px; padding: 0; }
+    .modal-dialog li { margin-bottom: 6px; }
+    .modal-dialog a { color: var(--accent); text-decoration: none; }
+    .modal-dialog a:hover { text-decoration: underline; }
+    .notice-box {
+      background: #111827;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+    @media (max-width: 900px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        grid-template-rows: auto 1fr;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+      .main {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto minmax(340px, 55vh);
+      }
+      aside {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        overflow-y: visible;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">LoopViM + MoGe-3 / MoGe-2 + HT-203U Radiometric Thermal 3D (LiteRT WebGPU)</div>
+    <div class="header-actions">
+      <a class="btn-link" href="https://1kaiser.github.io/" title="Back to 1kaiser.github.io">&larr; 1kaiser.github.io</a>
+      <button id="refsBtn" type="button" title="References, upstream citations &amp; licenses">References</button>
+      <a id="downloadSkillBtn" class="btn-link" href="./skills/loopvim-moge3-webgpu/SKILL.md" download="SKILL.md" title="Download agentskills.io SKILL.md for AI Agents">Download SKILL.md</a>
+      <span id="gpuBadge" class="badge">Probing WebGPU...</span>
+      <span id="statusBadge" class="badge">Idle</span>
+    </div>
+  </header>
+
+  <div class="main">
+    <aside>
+      <div class="card">
+        <h3>1. Input Captures (RGB + Optional Raw Thermal)</h3>
+        <div class="row-compact">
+          <select id="presetSelect" style="flex:1">
+            <option value="session2_4view">Session 2 — 4-View Fast (LoopViM R=16)</option>
+            <option value="session2_16view">Session 2 — 16-View 221° Panorama (R=24)</option>
+            <option value="today_20261210_4view">Today (Dec 10) — 4-View Fast Preview</option>
+            <option value="today_20261210_16view">Today (Dec 10) — 16-View Thermal Preview</option>
+          </select>
+          <button id="loadPresetBtn">Load</button>
+        </div>
+        <div class="row-compact">
+          <label class="file-btn">
+            Upload RGB + .raw
+            <input id="fileUploadInput" type="file" multiple accept="image/*,.raw" style="display:none" />
+          </label>
+          <label class="chk">
+            <input id="rotatePortraitChk" type="checkbox" checked />
+            Rotate 480×640 portrait CCW
+          </label>
+        </div>
+        <div id="framesGrid" class="frames-grid"></div>
+      </div>
+
+      <div class="card">
+        <h3>2. LiteRT Models &amp; Recurrence</h3>
+        <div class="row-compact">
+          <select id="modelSourceSelect" style="width:110px">
+            <option value="local" selected>Local ./models</option>
+            <option value="hf">Hugging Face</option>
+          </select>
+          <input id="hfRepoInput" class="text-in" style="flex:1" value="1kaiser/loopvim-moge3-thermal-webgpu" title="LoopViM HF repo" />
+          <button id="clearCacheBtn" title="Clear browser Cache API">Clear Cache</button>
+        </div>
+        <div class="row-compact">
+          <label class="chk">LoopViM Views
+            <select id="viewModeSelect">
+              <option value="4">S = 4 (Fast)</option>
+              <option value="16">S = 16 (221° Pano)</option>
+            </select>
+          </label>
+          <label class="chk">R Steps
+            <select id="loopStepsSelect">
+              <option value="8">8</option>
+              <option value="16" selected>16</option>
+              <option value="24">24</option>
+            </select>
+          </label>
+          <label class="chk">Depth
+            <select id="depthModelSelect">
+              <option value="moge3" selected>MoGe-3 (5-Shard, 432 MB)</option>
+              <option value="moge2">MoGe-2 ViT-S (41 MB)</option>
+            </select>
+          </label>
+        </div>
+        <div id="downloadProgress">Ready to load models cleanly via Cache API.</div>
+      </div>
+
+      <div class="card">
+        <h3>3. HT-203U Calibration &amp; Execute</h3>
+        <div class="row-compact">
+          <label class="chk"><input id="enableThermalChk" type="checkbox" checked /> HT-203U Thermal Fusion</label>
+          <label class="chk"><input id="enableF3Chk" type="checkbox" checked /> Depth_F3_PerFrame_Rot (±3°)</label>
+        </div>
+        <div class="row-compact">
+          <label class="chk"><input id="enableThOnlyChk" type="checkbox" checked /> 0% Grey Thermal-Only</label>
+          <label class="chk"><input id="enablePanoCropChk" type="checkbox" checked /> Cylinder Crop (r≤26m)</label>
+          <label class="chk">Stride
+            <select id="meshStrideSelect">
+              <option value="2" selected>2 px</option>
+              <option value="3">3 px</option>
+              <option value="4">4 px</option>
+            </select>
+          </label>
+        </div>
+        <div class="controls" style="margin-top:6px">
+          <button id="runBtn" class="primary" style="flex:1">Run LoopViM + Depth + Thermal 3D</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>4. Reconstruction QA &amp; Exports</h3>
+        <table class="metrics">
+          <tr><td>LoopViM / Depth Time</td><td id="mTimings">—</td></tr>
+          <tr><td>Stage A / B / C (cm)</td><td id="mFusionCm">—</td></tr>
+          <tr><td>Yaw Span / Thermal Cov</td><td id="mThermalQa">—</td></tr>
+          <tr><td>Median |ΔT| / Temp Range</td><td id="mThermalRange">—</td></tr>
+          <tr><td>Triangles (RGB / Th-Only)</td><td id="mTriCounts">—</td></tr>
+        </table>
+        <div class="controls" style="margin-top:7px">
+          <button id="dlRgbGlbBtn" disabled>RGB .glb</button>
+          <button id="dlThOnlyGlbBtn" disabled>Thermal-Only .glb</button>
+          <button id="dlPlyBtn" disabled>Radiometric .ply</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Execution Log</h3>
+        <div id="logBox"></div>
+      </div>
+    </aside>
+
+    <div class="viewport-wrap" id="viewportWrap">
+      <canvas id="sceneCanvas"></canvas>
+      <div class="split-divider" id="splitDivider" style="left:50%"></div>
+      <div class="split-pill" id="pillLeft">RGB 3D Mesh</div>
+      <div class="split-pill" id="pillRight">Thermal-Only (0% Grey)</div>
+
+      <div class="hud-top">
+        <div class="hud-group">
+          <button id="btnSplitRgb">RGB Only</button>
+          <button id="btnSplitHalf" class="active">50/50 Split</button>
+          <button id="btnSplitTh">Thermal-Only</button>
+          <input id="splitSlider" type="range" min="0" max="100" value="50" style="width:120px" title="RGB Left | Thermal-Only Right Split %" />
+        </div>
+        <div class="hud-group">
+          <button id="btnBgToggle" class="active">Bg: White</button>
+          <button id="btnFlyby">Flyby</button>
+          <button id="btnCircle">360° Orbit</button>
+          <button id="btnFrusta" class="active">Frusta</button>
+          <button id="btnResetCam">Reset</button>
+        </div>
+      </div>
+
+      <div class="colorbar-hud" id="colorbarHud">
+        <span id="cbarMax">45.0°C</span>
+        <div class="colorbar-bar"></div>
+        <span id="cbarMin">20.0°C</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="refsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="refsModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="refsModalTitle">References &amp; Upstream Licenses</h2>
+        <button id="refsCloseBtn" type="button" aria-label="Close references modal">&times;</button>
+      </div>
+      <p>
+        Client-side multi-view metric 3D reconstruction and radiometric thermal fusion powered by
+        <strong>LoopViM (S=4 / S=16)</strong>, <strong>MoGe-3 (5-Shard)</strong> or <strong>MoGe-2 ViT-S</strong>,
+        and <strong>HT-203U</strong> stereo calibration directly on browser <strong>WebGPU</strong> via
+        <code>@litertjs/core@2.6.0</code>. Weights stream from
+        <a href="https://huggingface.co/1kaiser/loopvim-moge3-thermal-webgpu" target="_blank" rel="noopener">Hugging Face LoopViM Hub</a>
+        and
+        <a href="https://huggingface.co/1kaiser/solv3r-moge-depthpro2-webgpu" target="_blank" rel="noopener">Hugging Face MoGe Hub</a>
+        into persistent browser Cache API storage.
+      </p>
+      <h4>Models &amp; Citations</h4>
+      <ul>
+        <li>
+          <strong>LoopViM</strong> &mdash; Chen et al., <em>LoopViM: Looped Visual Memory Transformer</em>
+          (<a href="https://arxiv.org/abs/2612.11715" target="_blank" rel="noopener">arXiv:2612.11715</a>,
+          <a href="https://huggingface.co/Inception3D/LoopViM" target="_blank" rel="noopener"><code>Inception3D/LoopViM</code></a>):
+          Exported to 5 WebGPU-native <code>378&times;504</code> LiteRT graphs (<code>173.33 MB</code> total; Apache-2.0 source code, non-commercial research/evaluation upstream VGGT/NVIDIA weight terms).
+        </li>
+        <li>
+          <strong>MoGe-3</strong> &mdash; Wang et al.
+          (<a href="https://huggingface.co/Ruicheng/moge-3-vitl" target="_blank" rel="noopener"><code>Ruicheng/moge-3-vitl</code></a>, MIT License):
+          5-shard distilled metric depth (4 INT8 Stage-1 shards + 1 FP16 Stage-2 refiner, <code>432.18 MB</code>).
+        </li>
+        <li>
+          <strong>MoGe-2 ViT-S</strong> &mdash; Wang et al., <em>MoGe: Unlocking Accurate Monocular Geometry Estimation</em>
+          (<a href="https://huggingface.co/Ruicheng/moge-2-vits-normal" target="_blank" rel="noopener"><code>Ruicheng/moge-2-vits-normal</code></a>, MIT License):
+          Single-shard fast metric depth option (<code>40.70 MB</code>).
+        </li>
+        <li>
+          <strong>HT-203U Radiometric Thermal Calibration &amp; Web Stack</strong>:
+          Brown-Conrady <code>Depth_F2_13DoF</code> stereo projection, browser <code>Depth_F3_PerFrame_Rot</code> (&plusmn;3&deg; Sobel-NCC),
+          <a href="https://www.npmjs.com/package/@litertjs/core" target="_blank" rel="noopener">@litertjs/core</a>,
+          <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>,
+          <a href="https://github.com/1kaiser/moge2_loopvim" target="_blank" rel="noopener">GitHub Repository</a>, and
+          <a href="./skills/loopvim-moge3-webgpu/SKILL.md" target="_blank" rel="noopener"><code>agentskills.io</code> SKILL.md</a>.
+        </li>
+      </ul>
+      <div class="notice-box">
+        <strong>Research-Use-Only License Notice:</strong> Derived LoopViM weights retain upstream VGGT / NVIDIA non-commercial research and evaluation restrictions; MoGe-3 and MoGe-2 are MIT-licensed.
+        See <a href="./LICENSE_NOTICES.md" target="_blank" rel="noopener">LICENSE_NOTICES.md</a>.
+      </div>
+    </div>
+  </div>
+
+  <script id="loopvim-agent-skill" type="text/markdown">
+---
+name: loopvim-moge3-webgpu
+description: >-
+  Run client-side WebGPU multi-view 3D reconstruction and HT-203U radiometric thermal fusion
+  using LoopViM (S=4 fast and S=16 panoramic persistent memory), 5-shard MoGe-3 distilled
+  metric depth or MoGe-2 ViT-S, and synchronized RGB-left | 0%-grey Thermal-Only split rendering.
+compatibility: >-
+  Modern Chromium/Chrome 121+ with WebGPU enabled, served over HTTPS (GitHub Pages) or local
+  COOP/COEP HTTP Range server (web/server.js) using @litertjs/core@2.6.0.
+metadata:
+  standard: agentskills.io
+  version: "1.0.0"
+  live_url: "https://1kaiser.github.io/moge2_loopvim/"
+  repo_url: "https://github.com/1kaiser/moge2_loopvim"
+---
+
+# LoopViM + MoGe-3/2 + HT-203U Thermal WebGPU Single-Page App
+
+## Endpoints & Model Hubs
+
+- **Live Hosted App:** https://1kaiser.github.io/moge2_loopvim/
+- **Portfolio Index:** https://1kaiser.github.io/
+- **GitHub Repository:** https://github.com/1kaiser/moge2_loopvim
+- **Canonical Agent Skill (`agentskills.io`):** https://1kaiser.github.io/moge2_loopvim/SKILL.md
+- **LLM Endpoint Directory:** https://1kaiser.github.io/moge2_loopvim/llms.txt
+- **In-Page Embedded Skill Tag:** `<script id="loopvim-agent-skill" type="text/markdown">` or `await window.LOOPVIM_AGENT_API.getSkillMarkdown()`
+- **Hugging Face LoopViM Hub:** https://huggingface.co/1kaiser/loopvim-moge3-thermal-webgpu (`litert/loopvim_378x504/*`, `173.33 MB` across 5 shards + host params)
+- **Hugging Face MoGe-3/2 Hub:** https://huggingface.co/1kaiser/solv3r-moge-depthpro2-webgpu (`litert/moge3_480x640/*`, `litert/moge2_480x640/*`)
+
+## Architecture
+
+1. **LoopViM Persistent-Memory Multi-View Transformer (`378×504`):**
+   - Shared DINOv2-B/14 encoder (`loopvim_encoder_378x504_int8.tflite`, `89.88 MB`).
+   - Dual persistent-memory step shards for `S=4` fast mode (`17.52 MB`) and `S=16` `221°` panoramic mode (`32.46 MB`) with step-0 `use_init` memory selection and zero control-flow ops.
+   - Shared `ray_head` (`9.48 MB`, `DEPTH_TO_SPACE` `rays` + `pose_enc[9]`) and ConvStack `depth_head` (`23.99 MB`, `depth`, `depth_conf`).
+2. **Depth Backbone Options (`480×640`):**
+   - **MoGe-3 5-Shard (`432.18 MB` total, max shard `108.51 MB`):** `s0..s3` Stage 1 INT8 + `stage2_distilled` FP16 compiled sequentially one shard at a time inside an isolated ES-module Web Worker (`@litertjs/core@2.6.0`).
+   - **MoGe-2 ViT-S (`40.70 MB`):** Single-shard fast metric depth option.
+3. **HT-203U Raw Radiometric Thermal Calibration & 0%-Grey Split Rendering:**
+   - Reads `256×192` little-endian `<u2` `.raw` frames (`(raw - 4405.0) * 0.0373349 + 3.9` °C) paired with portrait or landscape RGB frames (`4:3` center-crop + optional CCW portrait orientation fix).
+   - Applies COLMAP RGB ray focal harmonization, Brown-Conrady `Depth_F2_13DoF` distortion (`r^2 <= 0.65` guard), optional browser `Depth_F3_PerFrame_Rot` (`±3°` Sobel-NCC), adaptive close-range/panoramic `Sim(3)` + `18×24` smooth grid warp, and dual-tier Z-buffered thermal projection.
+   - Renders synchronized Three.js `gl.scissor` **RGB Left | Thermal-Only (0% Grey) Right** split-wipe view on a white (`#FFFFFF`) or dark background, with unlit IEC 61966-2-1 linear `VEC4 UNSIGNED_SHORT` (`KHR_materials_unlit`) binary `.glb` and Radiometric `.ply` (`temperature_c`) exports.
+
+## URL Query Parameters
+
+```text
+https://1kaiser.github.io/moge2_loopvim/?modelSource=hf&preset=session2_4view&views=4&steps=16&depth=moge3&autorun=0
+```
+
+- `modelSource=hf|local` (defaults to `hf` on hosted HTTPS origins and `local` on `localhost`/`127.0.0.1`)
+- `hfRepo=owner/repo` (overrides LoopViM HF repo, default `1kaiser/loopvim-moge3-thermal-webgpu`)
+- `preset=session2_4view|session2_16view|today_20261210_4view|today_20261210_16view`
+- `views=4|16`, `steps=8|16|24`, `depth=moge3|moge2`, `autorun=0|1`
+
+## Local Launch
+
+```bash
+node web/server.js --port 8910
+# Open http://127.0.0.1:8910/
+# Clean shutdown when done:
+curl -X POST http://127.0.0.1:8910/api/shutdown
+```
+
+## Programmatic Agent API (`window.LOOPVIM_AGENT_API` v1.0.0)
+
+- `window.LOOPVIM_AGENT_API.version` -> `"1.0.0"`
+- `await window.LOOPVIM_AGENT_API.getSkillMarkdown()` -> returns full `SKILL.md` text
+- `window.LOOPVIM_AGENT_API.getState()` -> current UI & reconstruction state (`modelSource`, `hfRepo`, `viewMode`, `steps`, `depthModel`, `frameCount`, `splitRatio`, `bgMode`, `hasArtifact`)
+- `window.LOOPVIM_AGENT_API.setModelSource("hf" | "local", hfRepo?)`
+- `await window.LOOPVIM_AGENT_API.loadPreset("session2_4view" | "session2_16view" | "today_20261210_4view" | "today_20261210_16view")`
+- `await window.LOOPVIM_AGENT_API.runPipeline({ viewMode: 4 | 16, steps: 8 | 16 | 24, depthModel: "moge3" | "moge2", enableThermal: true, enableF3: true, enableThOnly: true, enablePanoCrop: true, meshStride: 2 })`
+- `window.LOOPVIM_AGENT_API.setSplitRatio(0.0 .. 1.0)`
+- `window.LOOPVIM_AGENT_API.setBackground("white" | "dark")`
+- `window.LOOPVIM_AGENT_API.exportGlb("rgb" | "thermal_only")` -> returns `Uint8Array` binary `.glb` (`KHR_materials_unlit`)
+- `window.LOOPVIM_AGENT_API.exportPly()` -> returns `Uint8Array` radiometric `.ply`
+- `window.LOOPVIM_AGENT_API.getLastReport()` -> returns telemetry & QA JSON report
+  </script>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

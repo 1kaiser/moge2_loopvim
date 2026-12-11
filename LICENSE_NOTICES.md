@@ -1,0 +1,17 @@
+# License & Attribution Notices
+
+This project (`moge2_loopvim`) executes **LoopViM + MoGe-3 / MoGe-2 + HT-203U Radiometric Thermal 3D Reconstruction** client-side in WebGPU browsers using `@litertjs/core@2.6.0`.
+
+## Upstream Models & Derivative Notice
+
+| Component | Files | Upstream Source & License | Export / Adaptation Notes |
+| :--- | :--- | :--- | :--- |
+| **LoopViM** (`loopvim-stage4-conv-final`) | `litert/loopvim_378x504/loopvim_encoder_378x504_int8.tflite` (`89.88 MB`)<br>`litert/loopvim_378x504/loopvim_step_4x378x504_int8.tflite` (`17.52 MB`)<br>`litert/loopvim_378x504/loopvim_step_16x378x504_int8.tflite` (`32.46 MB`)<br>`litert/loopvim_378x504/loopvim_ray_head_378x504_fp16.tflite` (`9.48 MB`)<br>`litert/loopvim_378x504/loopvim_depth_head_378x504_fp16.tflite` (`23.99 MB`)<br>`litert/loopvim_378x504/loopvim_host_params.json` (`0.10 MB`) | [`Inception3D/LoopViM`](https://huggingface.co/Inception3D/LoopViM) (`arXiv:2612.11715`) — **Apache-2.0** source code, adapting **DINOv2** (**Apache-2.0**), **MapAnything** (**Apache-2.0**), and **VGGT / NVIDIA** components (**VGGT License** / **NVIDIA Research** — non-commercial research/evaluation restrictions apply to derivative weights per upstream `THIRD_PARTY_LICENSES.md`) | Exported into 5 static `378×504` WebGPU-compatible LiteRT subgraphs (`<= 89.88 MB`/shard, `<= 4D` tensors, `DEPTH_TO_SPACE` ray head, persistent memory init without control-flow ops); verified on native CPU `ai_edge_litert` and real GPU Vulkan Chrome `@litertjs/core@2.6.0`. |
+| **MoGe-3** (`moge-3-vitl` distilled) | `litert/moge3_480x640/moge3_stage1_480x640_s0..s3_int8.tflite`<br>`litert/moge3_480x640/moge3_stage2_distilled_480x640_fp16.tflite` (`432 MB` total across 5 shards, hosted in [`1kaiser/solv3r-moge-depthpro2-webgpu`](https://huggingface.co/1kaiser/solv3r-moge-depthpro2-webgpu)) | [`Ruicheng/moge-3-vitl`](https://huggingface.co/Ruicheng/moge-3-vitl) — **MIT License** | Refactored ViT-L/14 + ConvStack into 4 pure `<= 4D` Weight-Only INT8 shards plus a distilled 2D U-Net Stage-2 FP16 refiner; pinhole unprojection runs in browser JS. |
+| **MoGe-2 ViT-S** | `litert/moge2_480x640/moge2_vits_480x640_int8.tflite` (`40.70 MB`, hosted in [`1kaiser/solv3r-moge-depthpro2-webgpu`](https://huggingface.co/1kaiser/solv3r-moge-depthpro2-webgpu)) | [`Ruicheng/moge-2-vits-normal`](https://huggingface.co/Ruicheng/moge-2-vits-normal) — **MIT License** | Exported at `420×560 -> 480×640` into a single-file Weight-Only INT8 LiteRT graph with global metric scale recovery in browser JS. |
+| **Web Runtimes & Calibration** | `@litertjs/core@2.6.0`, `Three.js r172`, HT-203U Calibration | [`@litertjs/core`](https://www.npmjs.com/package/@litertjs/core) (**Apache-2.0**), [`Three.js`](https://threejs.org/) (**MIT**) | Client-side Brown-Conrady `Depth_F2_13DoF` thermal projection, `Depth_F3_PerFrame_Rot` Sobel-NCC alignment, and IEC 61966-2-1 linear `VEC4 UNSIGNED_SHORT` + `KHR_materials_unlit` `.glb` / radiometric `.ply` export. |
+
+## Redistribution & Usage Scope
+
+- Because upstream `Inception3D/LoopViM` incorporates **VGGT / NVIDIA** research-licensed modules and pretrained model weights, all derived `loopvim_*_378x504_*.tflite` checkpoints are distributed strictly for **non-commercial research and evaluation purposes** in accordance with upstream notices.
+- All WebGPU browser orchestration, Three.js geometry fusion, and HT-203U radiometric thermal utilities in this repository are MIT / Apache-2.0 compatible.
